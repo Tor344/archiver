@@ -8,7 +8,7 @@
 
 using namespace std;
 
-// Узел для дерева Хаффмана
+
 struct Node {
     string bits;
     int freq;
@@ -29,7 +29,7 @@ template <class T, class F> void printDict(map<T, F> dict);
 void buildCodes(shared_ptr<Node> root, string code, map<string, string>& huffmanCodes);
 void writeCompressedFile(const string& bitStream, const string& filename);
 
-// ----------------------------- MAIN --------------------------------
+
 int main () {
     cout << "Started...\n"; 
     
@@ -42,14 +42,14 @@ int main () {
     string bitSequence = bitToStringConversion(myFile);
     myFile.close();
 
-    int n = 4; // длина блока
+    int n = 4; 
     map <string, int> talRepetitions;
 
     for (int i = 0; i < bitSequence.size(); i += n){
         string block = bitSequence.substr(i, n);
         talRepetitions[block]++;
     }
-
+    cout << bitSequence << endl;
     cout << "\nFrequency Table:\n";
     printDict(talRepetitions);
 
@@ -86,7 +86,7 @@ int main () {
         encodedBits += huffmanCodes[block];
     }
 
-    // Запись в файл
+    
     writeCompressedFile(encodedBits, "compressed.bin");
 
     cout << "\nCompression done. File created: compressed.bin\n";
@@ -94,7 +94,6 @@ int main () {
     return 0;
 }
 
-// ----------------------------- FUNCTIONS --------------------------------
 
 string bitToStringConversion(ifstream &fileZiping){
     string bitsFileZiping;
